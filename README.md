@@ -20,6 +20,10 @@ Stop words, such as "것", "수", "등", "때", "바", etc., were removed in the
 Tokens that were one syllable were also dropped in the preprocessing step. The tokens would include pronouns such as '너', '나',, grammar particles such as '을/를', '은/는', '이/가', and other single-syllable tokens. 
 
 
+        import re
+        
+        import pandas as pd
+        from kiwipiepy import Kiwi
 
         KEEP_TAGS = {"NNG", "NNP"}  # common nouns and proper nouns
         MIN_LEN = 2  # drop one-syllable tokens 
