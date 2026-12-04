@@ -6,7 +6,13 @@
 
 
 ## Data 
-The speeches for this study were taken from the Presidential Archives speech page of the Minister of Interior and Safety website. I utilized Claude to conduct web-scraping on this website to obtain the speeches and organize them into readable files. The first step of collecting these speeches was to collect the list of speech records, including the metadate and links. This was a semiautomatic process, as I set the required filters [i.e., speech type, president name] and then the script saved the matching speeches. The script for this process is in file _01_collect_index.py_. A section of the script can be found below.
+The speeches for this study were taken from the Presidential Archives speech page of the Minister of Interior and Safety website. I utilized Claude to conduct web-scraping on this website to obtain the speeches and organize them into readable files. 
+
+The first step of collecting these speeches was to collect the list of speech records, including the metadate and links. This was a semiautomatic process, as I set the required filters [i.e., speech type, president name] and then the script saved the matching speeches. 
+
+As mentioned in the introduction, the presidents I focused on were President Syngman Rhee and President Chung-hee Park. The speech type chosen was 성명/담화 or "(find good translation)". In this case, statements can be defined as (Define w/ citation).
+
+The script for this process is in file _01_collect_index.py_. A section of the script can be found below.
 
         LIST_URL = "https://www.pa.go.kr/research/contents/speech/index.jsp"
         OUT = "speech_index.csv"
@@ -41,6 +47,33 @@ The speeches for this study were taken from the Presidential Archives speech pag
                     )
                 )
             return rows        
+
+After this process finished, I then utilized the script found in file  _02_fetch_texts.py_, which opened each of the links found in the previous step and saves the full speech text in the form of a JSON file. The script also collates all of the speeches into an untagged csv file. A section of the script can be found below.
+
+        def value_after(cells, label):
+    for i, c in enumerate(cells[:-1]):
+        if c.strip() == label:
+            return cells[i + 1].strip()
+    return ""
+
+
+        def parse_view_page(page):
+            """Return dict(text, place, source), or None if this is not a speech page."""
+            if page.get_by_text("목록보기").count() == 0:
+                return None
+            cells = page.locator("th, td").all_inner_texts()
+            # The body is the longest cell that is not the header row.
+            candidates = [c for c in cells if "연설일자" not in c and "연설장소" not in c]
+            if not candidates:
+                return None
+            text = max(candidates, key=len).strip()
+            if len(text) < 30:
+                return None
+            return dict(
+                text=text,
+                place=value_after(cells, "연설장소"),
+                source=value_after(cells, "출처").replace("원문보기", "").strip(),
+            )
 
 
 ## Preprocessing
