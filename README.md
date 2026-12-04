@@ -6,12 +6,45 @@
 
 
 ## Data 
-The data for this analysis was 
+The speeches for this study were taken from the Presidential Archives speech page of the Minister of Interior and Safety website. I utilized Claude to conduct web-scraping on this website to obtain the speeches and organize them into readable files. The first step of collecting these speeches was to collect the list of speech records, including the metadate and links. This was a semiautomatic process, as I set the required filters [i.e., speech type, president name] and then the script saved the matching speeches. The script for this process is in file _01_collect_index.py_. A section of the script can be found below.
 
+        LIST_URL = "https://www.pa.go.kr/research/contents/speech/index.jsp"
+        OUT = "speech_index.csv"
+        FIELDS = ["artid", "catid", "number", "leader", "form", "type", "title", "date", "url"]
+        
+        
+        def first_href(page):
+            link = page.locator("a[href*='artid=']").first
+            return link.get_attribute("href") if link.count() else None
+        
+        
+        def read_rows(page):
+            rows = []
+            for tr in page.locator("tr:has(a[href*='artid='])").all():
+                cells = [c.strip() for c in tr.locator("td").all_inner_texts()]
+                if len(cells) < 6:
+                    continue
+                href = tr.locator("a[href*='artid=']").first.get_attribute("href")
+                url = urljoin(page.url, href)
+                q = parse_qs(urlparse(url).query)
+                rows.append(
+                    dict(
+                        artid=q.get("artid", [""])[0],
+                        catid=q.get("catid", [""])[0],
+                        number=cells[0],
+                        leader=cells[1],
+                        form=cells[2],
+                        type=cells[3],
+                        title=cells[4],
+                        date=cells[5],
+                        url=url,
+                    )
+                )
+            return rows        
 
 
 ## Preprocessing
-Preprocessing was done with the code in file _03_tokenize_. This code had two main parts: cleaning the speeches and tokenizing them using kiwipiepy.
+Preprocessing was done with the script in file _03_tokenize_. This code had two main parts: cleaning the speeches and tokenizing them using kiwipiepy.
 
 The cleaning process was done by removing all words except for **common and proper nouns**. The decision to focus on just nouns was made for ease of analysis with the Structural Topic Modeling code. Focusing on just nouns will allow me to more easily see what context communism was discussed in by each leader. Additionally, when organizing topics, by only looking at nouns, it will be easier to group similar concepts and subjects within a topic, rather than also having to account for commonly occurring adjectives and verbs. During the secondary analysis step of collocation, the potential influence of adjectives and verbs can be analyzed in conjunction with the nouns. 
 
