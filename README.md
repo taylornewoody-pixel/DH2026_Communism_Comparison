@@ -11,48 +11,34 @@
 
 
 ## Preprocessing
-### This step 
-Step 3: clean the speeches and tokenize them with Kiwi.
+Preprocessing was done with the code in file _03_tokenize_. This code had two main parts: cleaning the speeches and tokenizing them using kiwipiepy.
 
-Run:  python 03_tokenize.py
-Input:  speeches_raw.csv (from step 2)
-Output: speeches_tokenized.csv
-        columns: artid, leader, type, title, date, year, place, source,
-                 text_clean (for BERTopic), tokens (space-separated, for STM)
+The cleaning process was done by removing all words except for **common and proper nouns**. The decision to focus on just nouns was made for ease of analysis with the Structural Topic Modeling code. Focusing on just nouns will allow me to more easily see what context communism was discussed in by each leader. Additionally, when organizing topics, by only looking at nouns, it will be easier to group similar concepts and subjects within a topic, rather than also having to account for commonly occurring adjectives and verbs. During the secondary analysis step of collocation, the potential influence of adjectives and verbs can be analyzed in conjunction with the nouns. 
 
-Install first:  pip install kiwipiepy pandas
-"""
-import re
+Stop words, such as "것", "수", "등", "때", "바", etc., were removed in the preprocessing step. In addition, any Hanja glosses were also removed so only the Hangul speech is left in the speeches. An example of this removal is as follows: 공산당(共産黨) -> 공산당. 
 
-import pandas as pd
-from kiwipiepy import Kiwi
-
-KEEP_TAGS = {"NNG", "NNP"}  # common nouns and proper nouns
-MIN_LEN = 2  # drop one-syllable tokens (change to 1 to keep them)
-
-# Terms Kiwi might split or miss. Edit freely - this is your research vocabulary.
-USER_WORDS = [
-    "공산주의", "공산주의자", "공산당", "반공", "괴뢰", "북괴", "좌익", "우익",
-    "빨갱이", "불순분자", "자유민주주의", "국가보안법", "유신",
-]
-STOPWORDS = {"것", "수", "등", "때", "바", "점", "분", "중", "때문", "가지", "데", "곳"}
+Tokens that were one syllable were also dropped in the preprocessing step. The tokens would include pronouns such as '너', '나',, grammar particles such as '을/를', '은/는', '이/가', and other single-syllable tokens. 
 
 
-def clean(text):
-    text = text.strip()
-    # trailing source line, e.g. (『대통령이승만박사담화집』, 공보처, 1953)
-    text = re.sub(r"\(『[^)]*\)\s*$", "", text)
-    # Hanja glosses in parentheses, e.g. 공산당(共産黨) -> 공산당
-    text = re.sub(r"\([\u4e00-\u9fff\u3400-\u4dbf\s·,]+\)", "", text)
-    text = re.sub(r"[ \t]+", " ", text)
-    return text.strip()
+
+        KEEP_TAGS = {"NNG", "NNP"}  # common nouns and proper nouns
+        MIN_LEN = 2  # drop one-syllable tokens 
+
+        def clean(text):
+            text = text.strip()
+            # trailing source line, e.g. (『대통령이승만박사담화집』, 공보처, 1953)
+            text = re.sub(r"\(『[^)]*\)\s*$", "", text)
+            # Hanja glosses in parentheses, e.g. 공산당(共産黨) -> 공산당
+            text = re.sub(r"\([\u4e00-\u9fff\u3400-\u4dbf\s·,]+\)", "", text)
+            text = re.sub(r"[ \t]+", " ", text)
+            return text.strip()
 
 
-def main():
-    df = pd.read_csv("speeches_raw.csv", dtype=str).fillna("")
-    kiwi = Kiwi()
-    for w in USER_WORDS:
-        kiwi.add_user_word(w, "NNG")
+        def main():
+            df = pd.read_csv("speeches_raw.csv", dtype=str).fillna("")
+            kiwi = Kiwi()
+            for w in USER_WORDS:
+                kiwi.add_user_word(w, "NNG")
 
     df["text_clean"] = df["text"].map(clean)
 
@@ -78,6 +64,5 @@ def main():
           f"min {n_tokens.min()}, max {n_tokens.max()}")
 
 
-if __name__ == "__main__":
-    main()
-
+        if __name__ == "__main__":
+            main()
