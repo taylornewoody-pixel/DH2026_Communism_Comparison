@@ -136,3 +136,9 @@ Tokens that were one syllable were also dropped in the preprocessing step. The t
 
         if __name__ == "__main__":
             main()
+
+## Methodology
+Structural Topic Modeling (STM) and collocation were the two main methods utilized in this study. 
+
+
+In the 
