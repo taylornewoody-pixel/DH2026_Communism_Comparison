@@ -142,3 +142,45 @@ Structural Topic Modeling (STM) and collocation were the two main methods utiliz
 
 
 In the 
+
+
+
+
+
+
+
+
+_Collocation_
+
+The collocation process was done __________. 
+
+
+A section of the script that determined the KWIC collocation window can be found below. The full code is in the _09_collocation_ file. 
+
+        kwic_window <- function(data, target, span = 2, match = "starts") {
+          out <- lapply(seq_len(nrow(data)), function(r) {
+            words <- strsplit(data$text_clean[r], "[[:space:]\u3000]+")[[1]]
+            words <- words[nzchar(words)]
+            idx <- which(is_hit(gsub(PUNCT, "", words), target, match))
+            if (length(idx) == 0) return(NULL)
+            n <- length(words)
+            tibble(
+              artid = data$artid[r], leader = data$leader[r], republic = data$republic[r],
+              date = data$date[r], title = data$title[r],
+              left = vapply(idx, function(i) {
+                if (i > 1) paste(words[max(1, i - span):(i - 1)], collapse = " ") else ""
+              }, character(1)),
+              target = words[idx],
+              right = vapply(idx, function(i) {
+                if (i < n) paste(words[(i + 1):min(n, i + span)], collapse = " ") else ""
+              }, character(1))
+            )
+          })
+          res <- bind_rows(out)
+          if (nrow(res) == 0) {
+            return(tibble(artid = character(), leader = character(), republic = character(),
+                          date = character(), title = character(), left = character(),
+                          target = character(), right = character(), window = character()))
+          }
+          mutate(res, window = paste(left, "[", target, "]", right))
+        }
