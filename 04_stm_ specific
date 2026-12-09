@@ -98,6 +98,19 @@ fit <- stm(
   init.type = "Spectral", max.em.its = 100, verbose = FALSE
 )
 
+k_search <- searchK(
+  stm_input$documents, stm_input$vocab, K = c(4, 6, 8, 10, 12),
+  prevalence = ~ republic, data = meta, verbose = FALSE
+)
+
+# The numbers behind the plot (heldout, residual, semcoh, lbound for each K)
+print(as.data.frame(lapply(k_search$results, unlist)), digits = 3)
+
+# Save the plot as an image in your working folder
+png("searchK.png", width = 1600, height = 1200, res = 150)
+plot(k_search)
+dev.off()
+
 # ---- 5. Read the topics -------------------------------------------------------
 # Top words per topic (Prob = most likely, FREX = most distinctive)
 labelTopics(fit, n = 10)
@@ -120,15 +133,82 @@ if (.Platform$OS.type == "windows") {
 }
 
 # Positive values = topic is more prevalent in the FIRST period named.
-plot_contrast <- function(a, b) {
+plot_contrast <- function(a, b, xmin = -1.4, xmax = 0.5) {
+  par(mar = c(5, 2, 4, 2))   # keeps the margins from squeezing the plot
   plot(effects, covariate = "republic", topics = 1:K, model = fit,
        method = "difference", cov.value1 = a, cov.value2 = b,
+       xlim = c(xmin, xmax),
        xlab = paste(a, "minus", b), labeltype = "frex", n = 4,
        main = paste("Topic prevalence:", a, "vs", b))
 }
-plot_contrast("R3", "R1")  # Park's presidential system vs Rhee's First Republic
-plot_contrast("R4", "R3")  # Yushin vs earlier Park period (same leader)
-plot_contrast("R4", "R1")  # Yushin vs First Republic
+plot_contrast("R3", "R1")
 
 # Numbers behind the plots for one topic (change 1 to the topic you want)
 summary(effects, topics = 1)
+
+
+# ---- 7. Speech per Topic ----------------------------------------
+library(dplyr)
+library(readr)
+
+SHARE_CUTOFF <- 0.3   # a speech is listed under a topic if at least 30% of it belongs to that topic
+
+kept_rows <- match(docnames(dfm_trimmed), docnames(dfm_all))
+info <- speeches[kept_rows, c("artid", "leader", "republic", "date", "title")]
+
+topic_lists <- bind_rows(lapply(seq_len(K), function(k) {
+  info |>
+    mutate(topic = k, share = round(fit$theta[, k], 3)) |>
+    filter(share >= SHARE_CUTOFF)
+})) |>
+  select(topic, share, leader, republic, date, title, artid) |>
+  arrange(topic, desc(share))
+
+# How many speeches per topic and republic
+table(topic_lists$topic, topic_lists$republic)
+
+# Browse one topic in a table window (change 2 to the topic you want)
+View(filter(topic_lists, topic == 4))
+
+# Save everything in one file that opens correctly in Excel
+write_excel_csv(topic_lists, "speeches_by_topic.csv")
+
+
+#------ Counter for how much Communism is listed within each topic----------
+kw <- intersect(KEYWORDS, colnames(dfm_trimmed))   # terms that survived rare-word trimming
+setdiff(KEYWORDS, kw)                               # terms that were dropped (too rare)
+
+kw_counts <- as.matrix(dfm_trimmed[, kw, drop = FALSE])   # speeches x terms
+doc_len   <- as.numeric(ntoken(dfm_trimmed))
+
+# Each speech's mentions are shared among topics in proportion to its topic shares
+mentions <- t(fit$theta) %*% kw_counts                    # topics x terms
+tokens_k <- as.numeric(t(fit$theta) %*% doc_len)          # each topic's size in tokens
+
+summary_tab <- data.frame(
+  topic = 1:K,
+  mentions = round(rowSums(mentions), 1),
+  per_1000_tokens = round(1000 * rowSums(mentions) / tokens_k, 2),
+  share_of_all_mentions = round(rowSums(mentions) / sum(mentions), 3)
+)
+summary_tab
+cbind(summary_tab, round(mentions, 1))   # same table with one column per term
+
+# Alternative view: what % of each topic's own vocabulary is a communism term
+beta <- exp(fit$beta$logbeta[[1]]); colnames(beta) <- fit$vocab
+round(100 * beta[, kw, drop = FALSE], 2)
+
+# Print the topic summary in the Console
+print(summary_tab, row.names = FALSE)
+
+# Print it with one column per term
+full_tab <- cbind(summary_tab, round(mentions, 1))
+print(full_tab, row.names = FALSE)
+
+# Open it in a table window, sorted by density of communism terms
+View(summary_tab[order(-summary_tab$per_1000_tokens), ])
+
+# Save it so it opens correctly in Excel
+readr::write_excel_csv(full_tab, "communism_terms_by_topic.csv")
+
+
