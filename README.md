@@ -280,7 +280,7 @@ In the coefficient plot below, the topic differences between each Republic are s
 
 The main thing to note is orange dots on the plot, as they indicate clear differences between topics in each republic. In this plot, the more positve a percentage point is, the more it appears in the Republic listed first in the pair. 
 
-### _First Republic (1945-1960)_
+### _First Republic (1948-1960)_
 The most common topics in R1 were Topic 2 (Communism as an Asian Conquest) and Topic 5 (The People Against Factions and Subversive Elements). 
 
 <img width="1440" height="1440" alt="Topic Prevalence R3 vs R1" src="https://github.com/user-attachments/assets/def43056-cc16-461e-a3e1-08b54153c7a9" />
