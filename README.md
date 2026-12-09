@@ -275,27 +275,16 @@ Something worth noting is that R4 had significantly fewer speeches than the prio
 
 In the coefficient plot below, the topic differences between each Republic are shown. A more in-depth analysis of these topic differences is provided in the section for each republic. 
 
+<img width="1440" height="1440" alt="Full R Plot showing differences between all 3 Republics" src="https://github.com/user-attachments/assets/8ba30312-c7df-45e3-ab62-e09907f22847" />
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+The main thing to note is orange dots on the plot, as they indicate clear differences between topics in each republic. In this plot, the more positve a percentage point is, the more it appears in the Republic listed first in the pair. 
 
 ### _First Republic (1945-1960)_
 The most common topics in R1 were Topic 2 (Communism as an Asian Conquest) and Topic 5 (The People Against Factions and Subversive Elements). 
 
+<img width="1440" height="1440" alt="Topic Prevalence R4 vs R1" src="https://github.com/user-attachments/assets/be8f49ec-d7c8-42d2-a4b2-e7f4d2175149" />
 
-
-
+<img width="1440" height="1440" alt="Topic Prevalence R3 vs R1" src="https://github.com/user-attachments/assets/def43056-cc16-461e-a3e1-08b54153c7a9" />
 
 
 
@@ -313,7 +302,7 @@ The collocations from the Third Republic have been organized into the table belo
 
 <img width="660" height="317" alt="image" src="https://github.com/user-attachments/assets/914348d9-1130-4ebd-9e07-73f1a81f4828" />
 
-
+The most common topics in R3 were Topic 2 (Communism as an Asian Conquest) and Topic 5 (The People Against Factions and Subversive Elements). 
 
 
 
@@ -321,3 +310,5 @@ The collocations from the Third Republic have been organized into the table belo
 The collocations from the Fourth Republic have been organized into the table below.  Collocates that are specific to each target word have been italicized. 
 
 <img width="696" height="337" alt="image" src="https://github.com/user-attachments/assets/4e20f5fe-74f0-4ab8-a6ce-8e1ea6604c32" />
+
+The most common topics in R4 were Topic 2 (Communism as an Asian Conquest) and Topic 5 (The People Against Factions and Subversive Elements). 
