@@ -136,10 +136,11 @@ Tokens that were one syllable were also dropped in the preprocessing step. The t
             main()
 
 
-Additionally, speeches that do not contain at least one of the following target words were removed: 공산주의, 공산주의자, 공산당, 반공, 괴뢰, 북괴, 좌익, 우익, 빨갱이, 불순부자, 자유민주주의, 국가보안법 and 유신. Additionally, any speeches matching the following criteria were removed. 
-     - Speeches containing less than 20 tokens or any rare terms (terms that appear in fewer than 5 speeches)
-     - Any speeches that fall outside of the 1945-1979 time period 
-     - Any speeches made between 1960 and 1961 as they are in the Second Republic. 
+Additionally, speeches that do not contain at least one of the following target words were removed: 공산주의, 공산주의자, 공산당, 반공, 괴뢰, 북괴, 좌익, 우익, 빨갱이, 불순부자, 자유민주주의, 국가보안법 and 유신. Additionally, any speeches matching the following criteria were removed. :
+
+Speeches containing less than 20 tokens or any rare terms (terms that appear in fewer than 5 speeches)
+Any speeches that fall outside of the 1945-1979 time period 
+Any speeches made between 1960 and 1961 as they are in the Second Republic. 
 
 Thus the data set was reduced to 2,958 terms across 322 speeches, with 177 from President Syngman Rhee and 145 from Park Chung-Hee. A table showing the reduction in speeches can be found below in 
 
@@ -285,10 +286,17 @@ The most common topics in R1 were Topic 2 (Communism as an Asian Conquest) and T
 <img width="1440" height="1440" alt="Topic Prevalence R4 vs R1" src="https://github.com/user-attachments/assets/be8f49ec-d7c8-42d2-a4b2-e7f4d2175149" />
 
 <img width="1440" height="1440" alt="Topic Prevalence R3 vs R1" src="https://github.com/user-attachments/assets/def43056-cc16-461e-a3e1-08b54153c7a9" />
+<img width="1440" height="1440" alt="Topic Prevalence R4 vs R1" src="https://github.com/user-attachments/assets/3b91a551-9824-4468-ab47-cc4bb10d51a5" />
+
+
+I also found the term frequency of the target words in each republic and have displayed those in graphs, beginning with the graph for R1. 
+
+<img width="752" height="448" alt="image" src="https://github.com/user-attachments/assets/3e3a9777-7aa0-4ded-842a-6b9ea4f49cc0" />
 
 
 
-The collocations from the First Republic have been organized into the table below. Only the top five words from the left and right of the target word have been included in the table, as they are likely to be the most relevant collocates. Collocates that are specific to each target word have been italicized. 
+
+The top collocations from the First Republic have been organized into the table below.
 
 <img width="917" height="341" alt="image" src="https://github.com/user-attachments/assets/af725af8-076c-4592-b403-c855fd464bae" />
 
@@ -298,6 +306,23 @@ The collocations from the First Republic have been organized into the table belo
 
 
 ### _Third Republic (1962-1972)_
+The most common topics in R3 were Topic 3 (Economic Development Planning), Topic 4 (State Visits and Diplomatic Toasts), Topic 7 (Addresses to Soldiers and Reservists: National Mission), and Topic 8 (Campaign-style Talks on the Opposition and Development). 
+
+
+<img width="1440" height="1440" alt="Topic Prevalence R3 vs R1" src="https://github.com/user-attachments/assets/acf7e5b7-786e-4cc9-80f2-e65bac20d692" />
+
+<img width="1440" height="1440" alt="Topic Prevalence R4 vs R3" src="https://github.com/user-attachments/assets/d47a455c-ec50-4772-b8f0-e79b426dd2e8" />
+
+<img width="1440" height="1440" alt="Topic Prevalence R4 vs R1" src="https://github.com/user-attachments/assets/55310136-3887-42c8-8ed6-c4f6fab8b0d1" />
+<img width="1440" height="1440" alt="Topic Prevalence R4 vs R3" src="https://github.com/user-attachments/assets/3c48fd19-8ffd-4dad-a759-bf2e20393fc0" />
+
+
+Below is the graph displaying the term frequency of target words in R3. 
+
+<img width="752" height="448" alt="image" src="https://github.com/user-attachments/assets/de923997-fed7-4681-b5fe-53f071b661a7" />
+
+R3 had the highest term frequency of the three republics, with a total of 665 mentions of the target words, followed by R1 with 597 mentions and R4 with 523 mentions. 
+
 The collocations from the Third Republic have been organized into the table below.  Collocates that are specific to each target word have been italicized. 
 
 <img width="660" height="317" alt="image" src="https://github.com/user-attachments/assets/914348d9-1130-4ebd-9e07-73f1a81f4828" />
@@ -306,9 +331,25 @@ The most common topics in R3 were Topic 2 (Communism as an Asian Conquest) and T
 
 
 
+
+
+
 ### _Fourth Republic (1973-1979)_
+The most common topics in R4 were Topic 1 (Campus Unrest and Public Order Under Emergency), Topic 6 (Annual Review of Achievements and Welfare) and Topic 7 (Addresses to Soldiers and Reservists: National Mission). 
+
+
+<img width="1440" height="1440" alt="Topic Prevalence R4 vs R1" src="https://github.com/user-attachments/assets/c6a2f5b8-8bbd-49cb-bc51-1d5f202b29fc" />
+
+<img width="1440" height="1440" alt="Topic Prevalence R4 vs R3" src="https://github.com/user-attachments/assets/cd28ae25-5593-4b6b-b127-bfa83ede3c78" />
+
+
+Below is the graph displaying the term frequency of target words in R4.
+
+<img width="751" height="448" alt="image" src="https://github.com/user-attachments/assets/9c22550b-5002-4d7f-b55c-17b365acae50" />
+
+
 The collocations from the Fourth Republic have been organized into the table below.  Collocates that are specific to each target word have been italicized. 
 
 <img width="696" height="337" alt="image" src="https://github.com/user-attachments/assets/4e20f5fe-74f0-4ab8-a6ce-8e1ea6604c32" />
 
-The most common topics in R4 were Topic 2 (Communism as an Asian Conquest) and Topic 5 (The People Against Factions and Subversive Elements). 
+
