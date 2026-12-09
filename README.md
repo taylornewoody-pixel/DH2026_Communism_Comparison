@@ -6,11 +6,11 @@
 
 
 ## Data 
-The speeches for this study were taken from the Presidential Archives speech page of the Minister of Interior and Safety website. I utilized Claude to conduct web-scraping on this website to obtain the speeches and organize them into readable files. 
+The speeches for this study were taken from the Presidential Archives speech page of the Minister of Interior and Safety website. I utilized Claude to conduct web-scraping on this website to obtain the speeches and organize them into readable files. The following three steps were all conducted with Python version 3.14.
 
 The first step of collecting these speeches was to collect the list of speech records, including the metadate and links. This was a semiautomatic process, as I set the required filters [i.e., speech type, president name] and then the script saved the matching speeches. 
 
-As mentioned in the introduction, the presidents I focused on were President Syngman Rhee and President Chung-hee Park. The speech type chosen was 성명/담화 or "(find good translation)". In this case, statements can be defined as (Define w/ citation).
+The presidents I focused on were President Syngman Rhee and President Chung-hee Park. The speech type chosen was 성명/담화 or "statement/address".
 
 The script for this process is in file _01_collect_index.py_. A section of the script can be found below.
 
@@ -79,9 +79,7 @@ After this process finished, I then utilized the script found in file  _02_fetch
 ## Preprocessing
 Preprocessing was done with the script in file _03_tokenize_. This code had two main parts: cleaning the speeches and tokenizing them using kiwipiepy.
 
-The cleaning process was done by removing all words except for **common and proper nouns**. The decision to focus on just nouns was made for ease of analysis with the Structural Topic Modeling code. Focusing on just nouns will allow me to more easily see what context communism was discussed in by each leader. Additionally, when organizing topics, by only looking at nouns, it will be easier to group similar concepts and subjects within a topic, rather than also having to account for commonly occurring adjectives and verbs. During the secondary analysis step of collocation, the potential influence of adjectives and verbs can be analyzed in conjunction with the nouns. 
-
-Stop words, such as "것", "수", "등", "때", "바", etc., were removed in the preprocessing step. In addition, any Hanja glosses were also removed so only the Hangul speech is left in the speeches. An example of this removal is as follows: 공산당(共産黨) -> 공산당. 
+The cleaning process was done by removing all words except for **common and proper nouns**. Stop words, such as "것", "수", "등", "때", "바", etc., were removed in the preprocessing step. In addition, any Hanja glosses were also removed so only the Hangul speech is left in the speeches. An example of this removal is as follows: 공산당(共産黨) -> 공산당. 
 
 Tokens that were one syllable were also dropped in the preprocessing step. The tokens would include pronouns such as '너', '나',, grammar particles such as '을/를', '은/는', '이/가', and other single-syllable tokens. 
 
@@ -137,13 +135,55 @@ Tokens that were one syllable were also dropped in the preprocessing step. The t
         if __name__ == "__main__":
             main()
 
+
+Additionally, speeches that do not contain at least one of the following target words were removed: 공산주의, 공산주의자, 공산당, 반공, 괴뢰, 북괴, 좌익, 우익, 빨갱이, 불순부자, 자유민주주의, 국가보안법 and 유신. Additionally, any speeches matching the following criteria were removed. 
+     - Speeches containing less than 20 tokens or any rare terms (terms that appear in fewer than 5 speeches)
+     - Any speeches that fall outside of the 1945-1979 time period 
+     - Any speeches made between 1960 and 1961 as they are in the Second Republic. 
+
+Thus the data set was reduced to 2,958 terms across 322 speeches, with 177 from President Syngman Rhee and 145 from Park Chung-Hee. 
+
+
 ## Methodology
-Structural Topic Modeling (STM) and collocation were the two main methods utilized in this study. 
+Structural Topic Modeling (STM) and collocation were the two main methods utilized in this study. Both the STM and collocation process were conducted using the programming language R version 4.4.2.
 
+The script for determing the K-value can be found in the file _04_stm_ specific_ and a portion of the script can be found below.
 
-In the 
+        # ---- 3. Choose the number of topics (K) ---------------------------------------
+        # Optional: your earlier searchK run (K = 8 to 20) pointed to roughly 10-15,
+        # and the covariates changed only slightly, so you can skip this and use K = 12.
+        # set.seed(2026)
+        # k_search <- searchK(
+        #   stm_input$documents, stm_input$vocab, K = c(8, 10, 12, 15),
+        #   prevalence = ~ republic, data = meta, verbose = FALSE
+        # )
+        # k_search$results
+        
+        # ---- 4. Fit the model ---------------------------------------------------------
+        K <- 8  # with fewer speeches, try a smaller K (e.g. 6-8) and compare
+        set.seed(2026)
+        fit <- stm(
+          stm_input$documents, stm_input$vocab, K = K,
+          prevalence = ~ republic, data = meta,
+          init.type = "Spectral", max.em.its = 100, verbose = FALSE
+        )
+        
+        k_search <- searchK(
+          stm_input$documents, stm_input$vocab, K = c(4, 6, 8, 10, 12),
+          prevalence = ~ republic, data = meta, verbose = FALSE
+        )
+        
+        # The numbers behind the plot (heldout, residual, semcoh, lbound for each K)
+        print(as.data.frame(lapply(k_search$results, unlist)), digits = 3)
+        
+        # Save the plot as an image in your working folder
+        png("searchK.png", width = 1600, height = 1200, res = 150)
+        plot(k_search)
+        dev.off()
+        
+As a result of the script above and the value diagnostics, a k-value of 8 was chosen for this study. The image titled _searchK.png_ displayed the four diagnsotic values that determine the K-value. This image has been provided below. In the image, the semantic coherence value peaks at 8, which shows that more probable words would frequently co-occur when there are 8 topics. 
 
-
+<img width="1600" height="1200" alt="searchK" src="https://github.com/user-attachments/assets/9a858d13-9007-429a-bf9d-3ed1e8e423c6" />
 
 
 
@@ -152,8 +192,7 @@ In the
 
 _Collocation_
 
-The collocation process was done __________. 
-
+The collocation process was done  using KWIC (Key Word in Context) in a computer-assisted collocation task.  A window of two was chosen, meaning that the model displayed two words before and two words after the target word, showing five words in total. The collocation model also displayed the frequency of collocates coming before and after the target word, as well as displaying these words organized by  republic and by president.
 
 A section of the script that determined the KWIC collocation window can be found below. The full code is in the _09_collocation_ file. 
 
@@ -184,3 +223,18 @@ A section of the script that determined the KWIC collocation window can be found
           }
           mutate(res, window = paste(left, "[", target, "]", right))
         }
+
+
+## Results
+
+After applying the metadata (President, year, republic) to the speeches in the dataset, the data was distributed as follows:
+The First Republic (R1) has 177 speeches, the Third Republic (R3) has 110 speeches, and the Fourth Republic (R4) has 35 speeches.
+
+<img width="674" height="332" alt="image" src="https://github.com/user-attachments/assets/237e09cd-2675-4c6e-86dc-ab5d48b2514a" />
+
+
+
+
+
+
+
