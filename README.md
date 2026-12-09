@@ -267,20 +267,17 @@ To find which topics had the most mentions of terms related to communism, specif
 
 
 
-
-
-
-
 A table showing the top three topics and their accompanying totals can be found below. 
 <img width="695" height="415" alt="image" src="https://github.com/user-attachments/assets/c55fcef3-5f04-4a79-a9aa-db8f829c570c" />
 
 
 
+### _Results by Republic_
+Using the metadata from the Presidential Archives website, the computer- assisted STM model applied both the President, the year, and the Republic to each speech. This resulted in the First Republic (R1) having 177 speeches, the Third Republic (R3) having 110 speeches and the Fourth Republic (R4) having 35 speeches. This distribution can be seen in the graph below.
 
+<img width="674" height="332" alt="image" src="https://github.com/user-attachments/assets/c2723c26-4cd0-4fee-9679-edc8f8333201" />
 
-
-
-
+Something worth noting is that R4 had significantly fewer speeches than the prior two Republics, likely in part due to its shorter period. This was considered during the analysis and discussion section of this paper. 
 
 ### _First Republic (1945-1960)_
 The collocations from the First Republic have been organized into the table below. Only the top five words from the left and right of the target word have been included in the table, as they are likely to be the most relevant collocates. Collocates that are specific to each target word have been italicized. 
