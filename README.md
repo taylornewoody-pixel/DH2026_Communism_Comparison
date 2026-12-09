@@ -283,9 +283,9 @@ The main thing to note is orange dots on the plot, as they indicate clear differ
 ### _First Republic (1945-1960)_
 The most common topics in R1 were Topic 2 (Communism as an Asian Conquest) and Topic 5 (The People Against Factions and Subversive Elements). 
 
-<img width="1440" height="1440" alt="Topic Prevalence R4 vs R1" src="https://github.com/user-attachments/assets/be8f49ec-d7c8-42d2-a4b2-e7f4d2175149" />
-
 <img width="1440" height="1440" alt="Topic Prevalence R3 vs R1" src="https://github.com/user-attachments/assets/def43056-cc16-461e-a3e1-08b54153c7a9" />
+
+
 <img width="1440" height="1440" alt="Topic Prevalence R4 vs R1" src="https://github.com/user-attachments/assets/3b91a551-9824-4468-ab47-cc4bb10d51a5" />
 
 
@@ -313,8 +313,6 @@ The most common topics in R3 were Topic 3 (Economic Development Planning), Topic
 
 <img width="1440" height="1440" alt="Topic Prevalence R4 vs R3" src="https://github.com/user-attachments/assets/d47a455c-ec50-4772-b8f0-e79b426dd2e8" />
 
-<img width="1440" height="1440" alt="Topic Prevalence R4 vs R1" src="https://github.com/user-attachments/assets/55310136-3887-42c8-8ed6-c4f6fab8b0d1" />
-<img width="1440" height="1440" alt="Topic Prevalence R4 vs R3" src="https://github.com/user-attachments/assets/3c48fd19-8ffd-4dad-a759-bf2e20393fc0" />
 
 
 Below is the graph displaying the term frequency of target words in R3. 
