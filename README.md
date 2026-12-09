@@ -233,8 +233,73 @@ The First Republic (R1) has 177 speeches, the Third Republic (R3) has 110 speech
 <img width="674" height="332" alt="image" src="https://github.com/user-attachments/assets/237e09cd-2675-4c6e-86dc-ab5d48b2514a" />
 
 
+### _Topics_
+The 8 Topics generated in this study are presented in the table below, along with a topic title and the four most distinctive words that appear in each topic. 
+
+<img width="742" height="422" alt="image" src="https://github.com/user-attachments/assets/1e78d968-0b8a-4d07-bdcc-5b887fb4f084" />
+
+To find which topics had the most mentions of terms related to communism, specifically any of the target words used in the study, a script was written that counted total times any target word was mentioned, as well as how many times each target word was mentioned in speech within each topic. A section of this script has been displyed below.
+
+        kw <- intersect(KEYWORDS, colnames(dfm_trimmed))   # terms that survived rare-word trimming
+        setdiff(KEYWORDS, kw)                               # terms that were dropped (too rare)
+        
+        kw_counts <- as.matrix(dfm_trimmed[, kw, drop = FALSE])   # speeches x terms
+        doc_len   <- as.numeric(ntoken(dfm_trimmed))
+        
+        # Each speech's mentions are shared among topics in proportion to its topic shares
+        mentions <- t(fit$theta) %*% kw_counts                    # topics x terms
+        tokens_k <- as.numeric(t(fit$theta) %*% doc_len)          # each topic's size in tokens
+        
+        summary_tab <- data.frame(
+          topic = 1:K,
+          mentions = round(rowSums(mentions), 1),
+          per_1000_tokens = round(1000 * rowSums(mentions) / tokens_k, 2),
+          share_of_all_mentions = round(rowSums(mentions) / sum(mentions), 3)
+        )
+        summary_tab
+        cbind(summary_tab, round(mentions, 1))   # same table with one column per term
+        
+        # Alternative view: what % of each topic's own vocabulary is a communism term
+        beta <- exp(fit$beta$logbeta[[1]]); colnames(beta) <- fit$vocab
+        round(100 * beta[, kw, drop = FALSE], 2)
 
 
 
 
 
+
+
+A table showing the top three topics and their accompanying totals can be found below. 
+<img width="695" height="415" alt="image" src="https://github.com/user-attachments/assets/c55fcef3-5f04-4a79-a9aa-db8f829c570c" />
+
+
+
+
+
+
+
+
+
+### _First Republic (1945-1960)_
+The collocations from the First Republic have been organized into the table below. Only the top five words from the left and right of the target word have been included in the table, as they are likely to be the most relevant collocates. Collocates that are specific to each target word have been italicized. 
+
+<img width="917" height="341" alt="image" src="https://github.com/user-attachments/assets/af725af8-076c-4592-b403-c855fd464bae" />
+
+
+
+
+
+
+### _Third Republic (1962-1972)_
+The collocations from the Third Republic have been organized into the table below.  Collocates that are specific to each target word have been italicized. 
+
+<img width="660" height="317" alt="image" src="https://github.com/user-attachments/assets/914348d9-1130-4ebd-9e07-73f1a81f4828" />
+
+
+
+
+
+### _Fourth Republic (1973-1979)_
+The collocations from the Fourth Republic have been organized into the table below.  Collocates that are specific to each target word have been italicized. 
+
+<img width="696" height="337" alt="image" src="https://github.com/user-attachments/assets/4e20f5fe-74f0-4ab8-a6ce-8e1ea6604c32" />
