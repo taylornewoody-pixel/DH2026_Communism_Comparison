@@ -8,7 +8,7 @@
 ## Data 
 The speeches for this study were taken from the Presidential Archives speech page of the Minister of Interior and Safety website. I utilized Claude to conduct web-scraping on this website to obtain the speeches and organize them into readable files. The following three steps were all conducted with Python version 3.14.
 
-The first step of collecting these speeches was to collect the list of speech records, including the metadate and links. This was a semiautomatic process, as I set the required filters [i.e., speech type, president name] and then the script saved the matching speeches. 
+The first step of data collection was to collect the list of speech records, including the metadate and links. This was a semiautomatic process, as I set the required filters [i.e., speech type, president name] and then the script saved the matching speeches. 
 
 The presidents I focused on were President Syngman Rhee and President Chung-hee Park. The speech type chosen was 성명/담화 or "statement/address".
 
