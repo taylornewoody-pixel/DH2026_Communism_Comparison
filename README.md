@@ -139,7 +139,7 @@ Tokens that were one syllable were also dropped in the preprocessing step. The t
 Additionally, speeches that do not contain at least one of the following target words were removed: 공산주의, 공산주의자, 공산당, 반공, 괴뢰, 북괴, 좌익, 우익, 빨갱이, 불순부자, 자유민주주의, 국가보안법 and 유신. Additionally, any speeches matching the following criteria were removed. :
 
 Speeches containing less than 20 tokens or any rare terms (terms that appear in fewer than 5 speeches)
-Any speeches that fall outside of the 1945-1979 time period 
+Any speeches that fall outside of the 1948-1979 time period 
 Any speeches made between 1960 and 1961 as they are in the Second Republic. 
 
 Thus the data set was reduced to 2,958 terms across 322 speeches, with 177 from President Syngman Rhee and 145 from Park Chung-Hee. A table showing the reduction in speeches can be found below in 
