@@ -229,12 +229,6 @@ A section of the script that determined the KWIC collocation window can be found
 
 ## Results
 
-After applying the metadata (President, year, republic) to the speeches in the dataset, the data was distributed as follows:
-The First Republic (R1) has 177 speeches, the Third Republic (R3) has 110 speeches, and the Fourth Republic (R4) has 35 speeches.
-
-<img width="674" height="332" alt="image" src="https://github.com/user-attachments/assets/237e09cd-2675-4c6e-86dc-ab5d48b2514a" />
-
-
 ### _Topics_
 The 8 Topics generated in this study are presented in the table below, along with a topic title and the four most distinctive words that appear in each topic. 
 
@@ -279,7 +273,32 @@ Using the metadata from the Presidential Archives website, the computer- assiste
 
 Something worth noting is that R4 had significantly fewer speeches than the prior two Republics, likely in part due to its shorter period. This was considered during the analysis and discussion section of this paper. 
 
+In the coefficient plot below, the topic differences between each Republic are shown. A more in-depth analysis of these topic differences is provided in the section for each republic. 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ### _First Republic (1945-1960)_
+The most common topics in R1 were Topic 2 (Communism as an Asian Conquest) and Topic 5 (The People Against Factions and Subversive Elements). 
+
+
+
+
+
+
+
 The collocations from the First Republic have been organized into the table below. Only the top five words from the left and right of the target word have been included in the table, as they are likely to be the most relevant collocates. Collocates that are specific to each target word have been italicized. 
 
 <img width="917" height="341" alt="image" src="https://github.com/user-attachments/assets/af725af8-076c-4592-b403-c855fd464bae" />
