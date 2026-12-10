@@ -300,7 +300,8 @@ I also found the term frequency of the target words in each republic and have di
 
 The top collocations from the First Republic have been organized into the table below.
 
-<img width="917" height="341" alt="image" src="https://github.com/user-attachments/assets/af725af8-076c-4592-b403-c855fd464bae" />
+<img width="947" height="356" alt="image" src="https://github.com/user-attachments/assets/ce5571f5-35e6-4c97-889d-b1ae22f24017" />
+
 
 
 
@@ -325,7 +326,7 @@ R3 had the highest term frequency of the three republics, with a total of 665 me
 
 The collocations from the Third Republic have been organized into the table below.  Collocates that are specific to each target word have been italicized. 
 
-<img width="660" height="317" alt="image" src="https://github.com/user-attachments/assets/914348d9-1130-4ebd-9e07-73f1a81f4828" />
+<img width="943" height="443" alt="image" src="https://github.com/user-attachments/assets/57845054-4fe3-4458-a66a-d7c544b3ff99" />
 
 The most common topics in R3 were Topic 2 (Communism as an Asian Conquest) and Topic 5 (The People Against Factions and Subversive Elements). 
 
@@ -350,6 +351,7 @@ Below is the graph displaying the term frequency of target words in R4.
 
 The collocations from the Fourth Republic have been organized into the table below.  Collocates that are specific to each target word have been italicized. 
 
-<img width="696" height="337" alt="image" src="https://github.com/user-attachments/assets/4e20f5fe-74f0-4ab8-a6ce-8e1ea6604c32" />
+<img width="977" height="451" alt="image" src="https://github.com/user-attachments/assets/e639cb01-2fc5-4979-a027-39cc58133b33" />
+
 
 
