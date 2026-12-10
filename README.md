@@ -144,7 +144,9 @@ Any speeches made between 1960 and 1961 as they are in the Second Republic.
 
 Thus the data set was reduced to 2,958 terms across 322 speeches, with 177 from President Syngman Rhee and 145 from Park Chung-Hee. A table showing the reduction in speeches can be found below in 
 
-<img width="632" height="246" alt="image" src="https://github.com/user-attachments/assets/d4d0b87d-417c-4463-99bb-8414dd438eea" />
+<img width="875" height="340" alt="image" src="https://github.com/user-attachments/assets/3c24f6ce-ac5b-4358-bd71-21f85d2966f0" />
+
+
 
 
 ## Methodology
