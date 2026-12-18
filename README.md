@@ -6,7 +6,7 @@
 
 
 ## Data 
-The speeches for this study were taken from the Presidential Archives speech page of the Minister of Interior and Safety website. I utilized Claude to conduct web-scraping on this website to obtain the speeches and organize them into readable files. The following three steps were all conducted with Python version 3.14.
+The speeches for this study were taken from the Presidential Archives speech page of the Minister of Interior and Safety website. I utilized Claude Sonnet 5.5 to conduct web-scraping on this website to obtain the speeches and organize them into readable files. The following three steps were all conducted with Python version 3.14.
 
 The first step of data collection was to collect the list of speech records, including the metadate and links. This was a semiautomatic process, as I set the required filters [i.e., speech type, president name] and then the script saved the matching speeches. 
 
@@ -142,11 +142,9 @@ Speeches containing less than 20 tokens or any rare terms (terms that appear in 
 Any speeches that fall outside of the 1948-1979 time period 
 Any speeches made between 1960 and 1961 as they are in the Second Republic. 
 
-Thus the data set was reduced to 2,958 terms across 322 speeches, with 177 from President Syngman Rhee and 145 from Park Chung-Hee. A table showing the reduction in speeches can be found below in 
+Thus the data set was reduced to 2,958 terms across 322 speeches, with 177 from President Syngman Rhee and 145 from Park Chung-Hee. A table showing the reduction in speeches can be found below. 
 
 <img width="875" height="340" alt="image" src="https://github.com/user-attachments/assets/3c24f6ce-ac5b-4358-bd71-21f85d2966f0" />
-
-
 
 
 ## Methodology
@@ -186,11 +184,13 @@ The script for determing the K-value can be found in the file _04_stm_ specific_
         plot(k_search)
         dev.off()
         
-As a result of the script above and the value diagnostics, a k-value of 8 was chosen for this study. The image titled _searchK.png_ displayed the four diagnsotic values that determine the K-value. This image has been provided below. In the image, the semantic coherence value peaks at 8, which shows that more probable words would frequently co-occur when there are 8 topics. 
+As a result of the script above and the value diagnostics, a k-value of 8 was chosen for this study. The image titled _searchK.png_ displayed the four diagnsotic values that determine the K-value. This image has been provided below. 
 
 <img width="1600" height="1200" alt="searchK" src="https://github.com/user-attachments/assets/9a858d13-9007-429a-bf9d-3ed1e8e423c6" />
 
-
+In this study, semantic coherence and residuals were considered the most for assigning the k-value. 
+Semantic coherence measures how closely related mutual information in documents is and the more 
+frequently probable words occur within a topic, the higher the semantic coherence score becomes22. In the image below, the semantic coherence score peaks at 8, which shows that the k-value would be the best suited for this dataset. Residuals show the difference between the observed word frequencies in a document and the frequencies predicted by fitted topic model. If the dispersion of the residuals is over 1  ( σ² = 1), this suggests that the number of topics is set too low. As shown in the image above, the lowest residual value is at 10 topics and the second lowest is at 8 topics but in the semantic coherence graph, the semantic coherence drops at 10 topics. Therefore, the k-value was set to 8 because it satisfies semantic coherence and partially satisfies residuals.  
 
 
 
@@ -232,10 +232,40 @@ A section of the script that determined the KWIC collocation window can be found
 
 ## Results
 
+### _Speeches and Terms per Year_
+The following graph shows the final set of speeches for the analysis divided by year.  
+<img width="2400" height="1000" alt="speeches_per_year" src="https://github.com/user-attachments/assets/ab62e870-73e4-4c29-9b01-3d1043e2cb73" />
+
+As shown above, the years with the highest number of speeches were 1950 with 26 speeches, 1954 
+with 24 speeches, 1956 with 21 speeches and 1971 with 19 speeches.
+
+
+The heatmap below shows the appearance of target words separated by year. 
+
+<img width="2400" height="1200" alt="term_heatmap_by_year" src="https://github.com/user-attachments/assets/39fa53bd-628f-4b07-a43a-94b837158883" />
+
+In the heatmap above, each row is a target word and each column is a year. The number in each 
+cell represents the raw count of the word in the corresponding year and a blank cell means that the word was used zero times in that year. The color in the cell shows the rate of target word use per 1,000 tokens. The darker red squares show that the word makes up more of the text in that year. In other words, the darker the square, the more often that term appeared in the speeches in that year.  
+Below is a line chart that represents the same target words shown in the heatmap above, focusing 
+on only those with meaningful results. Therefore, the words that had few or zero instances have been excluded. 
+
+<img width="2400" height="1000" alt="term_lines_by_year" src="https://github.com/user-attachments/assets/08746197-3d77-447b-88f5-846da9df9454" />
+
+
 ### _Topics_
 The 8 Topics generated in this study are presented in the table below, along with a topic title and the four most distinctive words that appear in each topic. 
 
-<img width="742" height="422" alt="image" src="https://github.com/user-attachments/assets/1e78d968-0b8a-4d07-bdcc-5b887fb4f084" />
+<img width="840" height="516" alt="image" src="https://github.com/user-attachments/assets/ebb9b910-0572-4014-8859-dad03dd8300c" />
+
+The two images below show the distribution of the topics across the years. The first graph is a heatmap, like the one displayed in the previous section. In this heatmap, however, the number in each box represents a percentage of the topic’s average share in each year’s speeches. The darker the blue in a square is, the larger share it has in the speeches in that year. 
+
+<img width="2400" height="1000" alt="topic_heatmap_by_year" src="https://github.com/user-attachments/assets/c28a91ef-dcae-486c-a53b-9476c3b41cc1" />
+
+As shown in the heatmap, the distribution of each topic varies greatly, with very few peaks overlapping. One note of interest is that none of the topics span across all three republics. This may be due to the difference in topics discussed among the republics, but this fact may skew the results. 
+
+<img width="2200" height="2000" alt="topic_lines_by_year" src="https://github.com/user-attachments/assets/ec6b00f5-0de2-418c-a18b-58ff79850445" />
+
+The topics here are represented with two types of circles, filled and empty, with filled representing a year with more than three speeches in the final set and empty representing a year with fewer than three speeches. This means that an open circle can represent a year where only one or two speeches were present, which can result in a point being skewed up or done more drastically than it would with a year with three or more speeches. This is likely the case in 1978, where the share circle spikes at 0.42 in Topic 3 and 0.44 in Topic 6. These results cannot be considered as a trend but other results with filled circles can be considered. 
 
 To find which topics had the most mentions of terms related to communism, specifically any of the target words used in the study, a script was written that counted total times any target word was mentioned, as well as how many times each target word was mentioned in speech within each topic. A section of this script has been displyed below.
 
@@ -300,7 +330,7 @@ I also found the term frequency of the target words in each republic and have di
 
 The top collocations from the First Republic have been organized into the table below.
 
-<img width="947" height="356" alt="image" src="https://github.com/user-attachments/assets/ce5571f5-35e6-4c97-889d-b1ae22f24017" />
+<img width="792" height="250" alt="image" src="https://github.com/user-attachments/assets/13a6c7fe-1c8e-4d0c-bdeb-92626d6248e9" />
 
 
 
@@ -320,16 +350,14 @@ The most common topics in R3 were Topic 3 (Economic Development Planning), Topic
 
 Below is the graph displaying the term frequency of target words in R3. 
 
-<img width="752" height="448" alt="image" src="https://github.com/user-attachments/assets/de923997-fed7-4681-b5fe-53f071b661a7" />
+<img width="752" height="452" alt="image" src="https://github.com/user-attachments/assets/405df827-8ef3-479c-80bc-f09af5fa32dc" />
+
 
 R3 had the highest term frequency of the three republics, with a total of 665 mentions of the target words, followed by R1 with 597 mentions and R4 with 523 mentions. 
 
 The collocations from the Third Republic have been organized into the table below.  Collocates that are specific to each target word have been italicized. 
 
-<img width="943" height="443" alt="image" src="https://github.com/user-attachments/assets/57845054-4fe3-4458-a66a-d7c544b3ff99" />
-
-The most common topics in R3 were Topic 2 (Communism as an Asian Conquest) and Topic 5 (The People Against Factions and Subversive Elements). 
-
+<img width="787" height="312" alt="image" src="https://github.com/user-attachments/assets/3967fe8a-195c-4c60-92be-39df8bffccfb" />
 
 
 
@@ -351,7 +379,8 @@ Below is the graph displaying the term frequency of target words in R4.
 
 The collocations from the Fourth Republic have been organized into the table below.  Collocates that are specific to each target word have been italicized. 
 
-<img width="977" height="451" alt="image" src="https://github.com/user-attachments/assets/e639cb01-2fc5-4979-a027-39cc58133b33" />
+<img width="785" height="305" alt="Collocation from R4" src="https://github.com/user-attachments/assets/313bd8d2-b5fe-4471-9228-770197115626" />
+
 
 
 
