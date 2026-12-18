@@ -260,3 +260,5 @@ run_collocation_app <- function() {
 
   shinyApp(ui, server)
 }
+
+                        
