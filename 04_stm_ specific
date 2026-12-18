@@ -212,3 +212,38 @@ View(summary_tab[order(-summary_tab$per_1000_tokens), ])
 readr::write_excel_csv(full_tab, "communism_terms_by_topic.csv")
 
 
+#------ Checks how many speeches are in each year with the target words----------
+library(readr); library(dplyr); library(stringr)
+
+d <- read_csv("speeches_tokenized.csv", show_col_types = FALSE)
+KEYWORDS <- c("공산주의","공산주의자","공산당","반공","괴뢰","북괴","좌익",
+              "우익","빨갱이","불순분자","자유민주주의","국가보안법","유신")
+
+d$tok <- str_split(d$tokens, "\\s+")
+d$n_tokens <- lengths(d$tok)
+d$mentions <- vapply(d$tok, function(x) sum(x %in% KEYWORDS), numeric(1))
+
+d %>%
+  filter(year >= 1957, year <= 1965) %>%
+  group_by(year, leader) %>%
+  summarise(all_speeches   = n(),
+            over_20_tokens = sum(n_tokens >= 20),
+            with_keyword   = sum(n_tokens >= 20 & mentions >= 1),
+            .groups = "drop") %>%
+  print(n = Inf)
+
+-------------------------------------------
+library(quanteda)
+
+# add year next to republic, then repeat the same trimming steps as 04_stm.R
+docvars(dfm_all, "year") <- speeches$year
+dfm_trimmed <- dfm_trim(dfm_all, min_docfreq = 5, docfreq_type = "count")
+dfm_trimmed <- dfm_trimmed[ntoken(dfm_trimmed) > 0, ]
+
+stm_input <- convert(dfm_trimmed, to = "stm")
+meta <- stm_input$meta
+meta$republic <- factor(meta$republic, levels = c("R1", "R3", "R4"))
+
+# check: these two numbers must match, or the years won't line up with the topics
+nrow(meta)
+nrow(fit$theta)
