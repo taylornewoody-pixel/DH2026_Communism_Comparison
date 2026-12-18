@@ -1,7 +1,20 @@
 # DH2026_Communism_Comparison
 ## Table of Contents
 
-
+## Final Code Explanations [Codes that were not used in the final analysis have been italicized]
+**01_collect_index.py**: collects the index of 성명/담화문 speeches from the Presidential Archives.
+**02_fetch_texts.py**: downloads the full text of each speech.
+**03_tokenize.py**: tokenizes the speeches with kiwipiepy (nouns only) and saves speeches_tokenized.csv.
+**04_stm.R**: filters speeches by the 13 target words and fits the STM (prevalence = republic).
+_05_show_examples.R: prints example speeches for each topic.
+06_wordclouds.R: makes word clouds for the whole corpus.
+07_wordclouds_by_republic.R: makes word clouds for R1, R3 and R4._
+**08_readable_contrasts.R**: makes readable topic-contrast plots between republics.
+**09_collocation.R**: runs KWIC and collocation statistics around the target words.
+**10_contrast_plot_pvalues.R**: makes contrast plots with p-values.
+**11_term_frequency_by_year.R**: counts the 13 target words by year and leader, as CSVs, a heatmap and line charts.
+**12_speeches_and_terms_by_year.R**: counts speeches and terms per year and leader, with bar charts.
+**13_topics_by_year.R**: plots average topic share by year (CSV, heatmap, line charts), with an optional smoothed trend block.
 
 
 
@@ -380,7 +393,3 @@ Below is the graph displaying the term frequency of target words in R4.
 The collocations from the Fourth Republic have been organized into the table below.  Collocates that are specific to each target word have been italicized. 
 
 <img width="785" height="305" alt="Collocation from R4" src="https://github.com/user-attachments/assets/313bd8d2-b5fe-4471-9228-770197115626" />
-
-
-
-
